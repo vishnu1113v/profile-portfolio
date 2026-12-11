@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vishnuvarthan S – Portfolio</title>
+  <meta name="description" content="Portfolio of Vishnuvarthan S, a software developer and B.Tech Computer Science student at Karunya Institute of Technology and Sciences, Coimbatore.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="hero">
+    <div class="hero-in">
+    <header class="intro">
+      <div class="photo" role="img" aria-label="Portrait of Vishnuvarthan S"></div>
+      <div>
+        <h1>Vishnuvarthan S</h1>
+        <p>Software developer and Computer Science undergraduate from Coimbatore, India.</p>
+      </div>
+    </header>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+
+    <div class="tabs" role="tablist" aria-label="Portfolio sections">
+      <button role="tab" id="tab-about" aria-controls="about" aria-selected="true">About me</button>
+      <button role="tab" id="tab-education" aria-controls="education" aria-selected="false" tabindex="-1">Education</button>
+      <button role="tab" id="tab-projects" aria-controls="projects" aria-selected="false" tabindex="-1">Projects</button>
+      <button role="tab" id="tab-skills" aria-controls="skills" aria-selected="false" tabindex="-1">Skills</button>
+      <button role="tab" id="tab-contact" aria-controls="contact" aria-selected="false" tabindex="-1">Contact</button>
+    </div>
+
+    <main>
+      <section id="about" role="tabpanel" aria-labelledby="tab-about">
+        <h2>About me</h2>
+        <p>I am a passionate and detail-oriented software developer. I enjoy designing, building and optimising applications that are reliable and easy to scale, and I care about getting the small details right.</p>
+        <p>Problem solving is what draws me to development. I like taking a complex problem, breaking it into smaller pieces, and debugging my way to a clean solution.</p>
+        <p>I enjoy working with other people, whether that means sharing ideas, learning from teammates or working across different roles to deliver quality software. I like modern programming languages, frameworks and agile ways of working.</p>
+        <p>I am always learning and looking to grow as a developer, and I am open to new opportunities and collaborations.</p>
+      </section>
+
+      <section id="education" role="tabpanel" aria-labelledby="tab-education" hidden>
+        <h2>Education</h2>
+        <div class="entry">
+          <h3>B.Tech in Computer Science and Engineering</h3>
+          <p class="meta">Karunya Institute of Technology and Sciences, Coimbatore · 2024 – 2028</p>
+          <p class="meta">CGPA: 6.0</p>
+        </div>
+        <h2 class="sub">Certifications</h2>
+        <div class="entry">
+          <h3>Azure AI Fundamentals</h3>
+          <p class="meta">Microsoft Certified</p>
+        </div>
+        <div class="entry">
+          <h3>C Programming and Python Programming</h3>
+          <p class="meta">Cisco Certified</p>
+        </div>
+      </section>
+
+      <section id="projects" role="tabpanel" aria-labelledby="tab-projects" hidden>
+        <h2>Projects</h2>
+        <div class="grid">
+          <article>
+            <h3>Electronic Voting Machine</h3>
+            <p>A console-based voting system with candidate selection, secure vote casting and vote count display. It uses dictionaries and lists to manage candidates and votes, with input validation.</p>
+            <p class="meta">Python</p>
+          </article>
+          <article>
+            <h3>Human Following Robot</h3>
+            <p>An autonomous robot that detects a person with an ultrasonic sensor and follows them.</p>
+            <p class="meta">Arduino UNO, L293D motor driver, ultrasonic sensor</p>
+          </article>
+          <article>
+            <h3>Smart Waste Bin</h3>
+            <p>Binguard prototype: an IoT-based system that alerts when a bin is full, aimed at better waste management and smart city use.</p>
+            <p class="meta">IoT</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills" role="tabpanel" aria-labelledby="tab-skills" hidden>
+        <h2>Skills</h2>
+        <div class="group"><h3>Programming</h3>
+          <ul class="skills"><li>Python</li><li>Java</li><li>C</li></ul></div>
+        <div class="group"><h3>Web development</h3>
+          <ul class="skills"><li>HTML</li><li>CSS</li></ul></div>
+        <div class="group"><h3>Databases</h3>
+          <ul class="skills"><li>MySQL</li></ul></div>
+        <div class="group"><h3>Tools and practices</h3>
+          <ul class="skills"><li>Git &amp; GitHub</li><li>Problem solving &amp; debugging</li></ul></div>
+        <div class="group"><h3>Languages</h3>
+          <ul class="skills"><li>Tamil</li><li>English</li></ul></div>
+      </section>
+
+      <section id="contact" role="tabpanel" aria-labelledby="tab-contact" hidden>
+        <h2>Contact</h2>
+        <p>Want to work together or just say hello?</p>
+        <p><a href="mailto:vishnuvarthans24@karunya.edu.in">vishnuvarthans24@karunya.edu.in</a></p>
+        <p><a href="tel:+919384365841">+91 93843 65841</a></p>
+        <p>Coimbatore, Tamil Nadu</p>
+      </section>
+    </main>
+
+    <footer>© 2026 Vishnuvarthan S</footer>
+  </div>
+  <script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function select(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+    try { history.replaceState(null, '', '#' + tab.getAttribute('aria-controls')); } catch (e) {}
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      var n = null;
+      if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+      if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (e.key === 'Home') n = tabs[0];
+      if (e.key === 'End') n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); select(n, true); }
+    });
+  });
+  var h = location.hash.slice(1);
+  var start = tabs.filter(function (t) { return t.getAttribute('aria-controls') === h; })[0];
+  if (start) select(start);
+})();
+
+</script>
+</body>
+</html>
